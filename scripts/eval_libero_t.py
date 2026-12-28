@@ -18,7 +18,12 @@ from vtwm.sim import LiberoTEnv
 from vtwm.utils import load_checkpoint, set_seed
 
 
-def _stack_obs_window(buf: deque[dict[str, np.ndarray]], context_len: int, device: torch.device) -> dict[str, torch.Tensor]:
+def _stack_obs_window(
+    buf: deque[dict[str, np.ndarray]],
+    context_len: int,
+    device: torch.device,
+    use_symlog: bool = False,
+) -> dict[str, torch.Tensor]:
     items = list(buf)
     if len(items) < context_len:
         pad = [items[0]] * (context_len - len(items))
@@ -30,6 +35,10 @@ def _stack_obs_window(buf: deque[dict[str, np.ndarray]], context_len: int, devic
     tl = np.stack([o["tactile_left_window"] for o in items], axis=0)
     tr = np.stack([o["tactile_right_window"] for o in items], axis=0)
     t30 = np.stack([o["tactile_30d"] for o in items], axis=0)
+    if use_symlog:
+        tl = np.sign(tl) * np.log1p(np.abs(tl))
+        tr = np.sign(tr) * np.log1p(np.abs(tr))
+        t30 = np.sign(t30) * np.log1p(np.abs(t30))
 
     return {
         "rgb_third": torch.from_numpy(rgb3).permute(0, 3, 1, 2).float().unsqueeze(0).to(device) / 255.0,
@@ -127,7 +136,12 @@ def main() -> None:
 
             for _ in range(args.max_steps):
                 if not action_queue:
-                    obs_batch = _stack_obs_window(buf, cfg.data.context_len, device)
+                    obs_batch = _stack_obs_window(
+                        buf,
+                        cfg.data.context_len,
+                        device,
+                        use_symlog=cfg.data.tactile_symlog,
+                    )
                     t0 = time.perf_counter()
                     chunk, filt = policy.predict_action(
                         obs_batch,

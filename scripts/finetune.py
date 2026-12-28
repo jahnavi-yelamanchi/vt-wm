@@ -83,6 +83,7 @@ def main() -> None:
         val_fraction=cfg.data.val_fraction,
         data_fraction=cfg.data.data_fraction,
         tactile_mode=cfg.data.tactile_mode,
+        tactile_symlog=cfg.data.tactile_symlog,
         augment_images=cfg.data.augment_images,
         seed=cfg.data.seed,
     )
@@ -94,6 +95,7 @@ def main() -> None:
         val_fraction=cfg.data.val_fraction,
         data_fraction=1.0,
         tactile_mode=cfg.data.tactile_mode,
+        tactile_symlog=cfg.data.tactile_symlog,
         augment_images=False,
         action_stats=train_ds.action_stats,
         seed=cfg.data.seed,

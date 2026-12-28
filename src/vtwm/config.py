@@ -114,6 +114,7 @@ class DataConfig:
     data_fraction: float = 1.0
     val_fraction: float = 0.1
     tactile_mode: str = "full"  # "full" | "no_tactile"
+    tactile_symlog: bool = False
     augment_images: bool = False
     normalize_actions: bool = True
     num_workers: int = 0

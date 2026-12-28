@@ -39,6 +39,7 @@ class VisuoTactileTrajectoryDataset(Dataset):
         val_fraction: float = 0.1,
         data_fraction: float = 1.0,
         tactile_mode: str = "full",
+        tactile_symlog: bool = False,
         augment_images: bool = False,
         action_stats: dict[str, np.ndarray] | None = None,
         seed: int = 42,
@@ -56,6 +57,7 @@ class VisuoTactileTrajectoryDataset(Dataset):
         self.action_horizon = int(action_horizon)
         self.split = split
         self.tactile_mode = tactile_mode
+        self.tactile_symlog = tactile_symlog
         self.augment_images = augment_images
 
         rng = np.random.default_rng(seed)
@@ -183,6 +185,10 @@ class VisuoTactileTrajectoryDataset(Dataset):
             tac_l = torch.from_numpy(obs["tactile_left_window"][s:e]).float()
             tac_r = torch.from_numpy(obs["tactile_right_window"][s:e]).float()
             tac_30 = torch.from_numpy(obs["tactile_30d"][s:e]).float()
+            if self.tactile_symlog:
+                tac_l = torch.sign(tac_l) * torch.log1p(torch.abs(tac_l))
+                tac_r = torch.sign(tac_r) * torch.log1p(torch.abs(tac_r))
+                tac_30 = torch.sign(tac_30) * torch.log1p(torch.abs(tac_30))
 
         contact = torch.from_numpy(obs["contact_label"][s:e]).long()
         intended_last = int(obs["intended_contact"][e - 1])
