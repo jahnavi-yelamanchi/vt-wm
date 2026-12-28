@@ -112,7 +112,13 @@ def main() -> None:
         for ep_idx in range(args.num_rollouts):
             obs = env.reset()
             if init_states is not None and len(init_states) > 0:
-                env.env.set_init_state(init_states[ep_idx % len(init_states)])
+                raw_init_obs = env.env.set_init_state(init_states[ep_idx % len(init_states)])
+                if isinstance(raw_init_obs, dict):
+                    sim = env._get_sim()
+                    if sim is not None:
+                        env.sensor.reset()
+                        env.sensor.sample_from_mujoco(sim.model._model, sim.data._data, force=True)
+                    obs = env._format_obs(raw_init_obs)
             buf: deque[dict[str, np.ndarray]] = deque(maxlen=cfg.data.context_len)
             buf.append(obs)
             action_queue: deque[np.ndarray] = deque()
