@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this codebase or LIBERO-T benchmark extension, please cite the following thesis."
+type: thesis
+title: "Visuo-Tactile World Models for Dexterous Manipulation: From Simulation Benchmarks to Real-World Skin Sensing"
+authors:
+  - family-names: Yelamanchi
+    given-names: Jahnavi
+    affiliation: "New York University, Tandon School of Engineering"
+date-released: 2026-05-07
+license: MIT
+repository-code: "https://github.com/jahnavi-yelamanchi/vt-wm"
+keywords:
+  - world models
+  - tactile sensing
+  - dexterous manipulation
+  - imitation learning
+  - AnySkin
+  - LIBERO
+  - diffusion policy
+institution:
+  name: "New York University, Tandon School of Engineering"
+thesis-type: "Master of Science Thesis (Computer Engineering)"
+notes: "Advisors: Prof. Ludovic Righetti and Prof. Lerrel Pinto."

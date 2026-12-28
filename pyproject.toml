@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vtwm"
+version = "0.1.0"
+description = "Visuo-Tactile World Models for Dexterous Manipulation: From Simulation Benchmarks to Real-World Skin Sensing (NYU Tandon MS Thesis)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Jahnavi Yelamanchi", email = "jahnaviyelamanchi03@gmail.com" },
+]
+keywords = ["robotics", "world-models", "tactile", "anyskin", "libero", "diffusion-policy"]
+dependencies = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "h5py>=3.9",
+    "pyyaml>=6.0",
+    "einops>=0.7",
+    "tqdm>=4.65",
+    "Pillow>=9.5",
+]
+
+[project.optional-dependencies]
+sim = [
+    "mujoco>=3.0",
+    "robosuite>=1.4",
+    "bddl>=1.0",
+    "easydict>=1.9",
+    "gymnasium>=0.29",
+]
+mamba = [
+    "mamba-ssm>=2.0",
+    "causal-conv1d>=1.2",
+]
+real = [
+    "pyrealsense2>=2.54",
+    "pyserial>=3.5",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/jahnavi-yelamanchi/vt-wm"
+Repository = "https://github.com/jahnavi-yelamanchi/vt-wm"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

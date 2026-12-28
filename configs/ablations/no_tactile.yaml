@@ -1,0 +1,11 @@
+base_config: ../pretrain_thesis_full.yaml
+name: ablation_no_tactile
+
+model:
+  tactile_mode: no_tactile
+
+data:
+  tactile_mode: no_tactile
+
+train:
+  output_dir: outputs/ablation_no_tactile

@@ -1,0 +1,10 @@
+base_config: ../pretrain_thesis_full.yaml
+name: ablation_transformer_6l
+
+model:
+  trunk:
+    arch: transformer
+    num_layers: 6
+
+train:
+  output_dir: outputs/ablation_transformer_6l

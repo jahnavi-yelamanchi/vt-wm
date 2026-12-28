@@ -1,0 +1,9 @@
+base_config: ../pretrain_thesis_full.yaml
+name: ablation_no_reconstruction
+
+model:
+  loss:
+    lambda_rec: 0.0
+
+train:
+  output_dir: outputs/ablation_no_reconstruction

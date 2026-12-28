@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Testing / linting
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Data, checkpoints, and run outputs
+/data/
+/datasets/
+/checkpoints/
+/outputs/
+/runs/
+wandb/
+*.hdf5
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.tar.gz
+*.zip
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+.env
+.env.*

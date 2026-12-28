@@ -1,0 +1,15 @@
+base_config: ../finetune_thesis_full.yaml
+name: baseline_r3m_bc
+
+policy:
+  policy_mode: r3m_bc
+  contact_loss_weight: 0.0
+
+model:
+  encoders:
+    rgb_init: r3m
+
+train:
+  lr_encoders: 5.0e-5
+  lr_head: 1.0e-4
+  output_dir: outputs/baseline_r3m_bc

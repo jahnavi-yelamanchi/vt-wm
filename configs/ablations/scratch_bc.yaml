@@ -1,0 +1,15 @@
+base_config: ../finetune_thesis_full.yaml
+name: baseline_scratch_bc
+
+policy:
+  policy_mode: scratch_bc
+  contact_loss_weight: 0.0
+
+model:
+  encoders:
+    rgb_init: scratch
+
+train:
+  lr_encoders: 1.0e-4
+  lr_head: 1.0e-4
+  output_dir: outputs/baseline_scratch_bc

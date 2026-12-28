@@ -1,0 +1,10 @@
+base_config: ../pretrain_thesis_full.yaml
+name: ablation_mamba_12l
+
+model:
+  trunk:
+    arch: mamba
+    num_layers: 12
+
+train:
+  output_dir: outputs/ablation_mamba_12l

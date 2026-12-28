@@ -1,0 +1,39 @@
+base_config: pretrain_thesis_full.yaml
+name: vtwm_finetune_thesis_full
+
+policy:
+  action_dim: 7
+  action_horizon: 8
+  cond_dim: 512
+  unet_dims: [128, 256, 512]
+  timestep_embed_dim: 128
+  num_train_steps: 100
+  num_inference_steps: 16
+  beta_schedule: cosine
+  policy_mode: vtwm_frozen
+  contact_loss_weight: 0.1
+
+rollout_filter:
+  enabled: true
+  num_candidates: 8
+  intended_prob_threshold: 0.5
+  min_intended_duration_s: 0.2
+  threshold_std_multiplier: 1.0
+  default_tactile_threshold: 1.0
+
+data:
+  augment_images: true
+
+train:
+  batch_size: 64
+  lr_trunk: 5.0e-6
+  lr_encoders: 5.0e-6
+  lr_head: 1.0e-4
+  weight_decay: 0.05
+  warmup_steps: 500
+  total_steps: 30000
+  grad_clip_norm: 1.0
+  log_every: 50
+  eval_every: 1000
+  save_every: 5000
+  output_dir: outputs/finetune_thesis_full
