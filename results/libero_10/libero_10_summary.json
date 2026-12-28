@@ -1,0 +1,127 @@
+{
+  "suite": "libero_10",
+  "tasks": {
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": {
+      "tactile_mean_energy": 10.969425201416016,
+      "tactile_median_energy": 9.891681671142578,
+      "tactile_std_energy": 10.977574348449707,
+      "tactile_threshold": 20.869256019592285,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.hdf5",
+      "tactile_symlog_threshold": 5.158784866333008,
+      "contact_positive_rate": 0.5104,
+      "intended_contact_rate": 0.0305
+    },
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": {
+      "tactile_mean_energy": 11.685036659240723,
+      "tactile_median_energy": 10.312602043151855,
+      "tactile_std_energy": 23.053552627563477,
+      "tactile_threshold": 33.36615467071533,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket.hdf5",
+      "tactile_symlog_threshold": 5.903096795082092,
+      "contact_positive_rate": 0.5334,
+      "intended_contact_rate": 0.0023
+    },
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": {
+      "tactile_mean_energy": 1540.57958984375,
+      "tactile_median_energy": 1.5301514863967896,
+      "tactile_std_energy": 7827.44873046875,
+      "tactile_threshold": 7828.978881955147,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it.hdf5",
+      "tactile_symlog_threshold": 6.501127600669861,
+      "contact_positive_rate": 0.3994,
+      "intended_contact_rate": 0.1269
+    },
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": {
+      "tactile_mean_energy": 545.0938720703125,
+      "tactile_median_energy": 1.4738701581954956,
+      "tactile_std_energy": 3914.54296875,
+      "tactile_threshold": 3916.0168389081955,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.hdf5",
+      "tactile_symlog_threshold": 5.074534058570862,
+      "contact_positive_rate": 0.1806,
+      "intended_contact_rate": 0.104
+    },
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": {
+      "tactile_mean_energy": 3.402627944946289,
+      "tactile_median_energy": 1.6161527633666992,
+      "tactile_std_energy": 3.384152889251709,
+      "tactile_threshold": 5.000305652618408,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.hdf5",
+      "tactile_symlog_threshold": 2.231667459011078,
+      "contact_positive_rate": 0.4129,
+      "intended_contact_rate": 0.277
+    },
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+      "tactile_mean_energy": 39.35268020629883,
+      "tactile_median_energy": 12.82146167755127,
+      "tactile_std_energy": 152.52713012695312,
+      "tactile_threshold": 165.3485918045044,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.hdf5",
+      "tactile_symlog_threshold": 7.1836583614349365,
+      "contact_positive_rate": 0.6412,
+      "intended_contact_rate": 0.0507
+    },
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+      "tactile_mean_energy": 8.340356826782227,
+      "tactile_median_energy": 1.8397595882415771,
+      "tactile_std_energy": 18.261507034301758,
+      "tactile_threshold": 20.101266622543335,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.hdf5",
+      "tactile_symlog_threshold": 3.1106854677200317,
+      "contact_positive_rate": 0.391,
+      "intended_contact_rate": 0.2491
+    },
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": {
+      "tactile_mean_energy": 12.19078540802002,
+      "tactile_median_energy": 9.191081047058105,
+      "tactile_std_energy": 23.379920959472656,
+      "tactile_threshold": 32.57100200653076,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.hdf5",
+      "tactile_symlog_threshold": 5.190973997116089,
+      "contact_positive_rate": 0.5103,
+      "intended_contact_rate": 0.0243
+    },
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": {
+      "tactile_mean_energy": 8.153149604797363,
+      "tactile_median_energy": 1.5748789310455322,
+      "tactile_std_energy": 9.118968963623047,
+      "tactile_threshold": 10.693847894668579,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove.hdf5",
+      "tactile_symlog_threshold": 3.008232355117798,
+      "contact_positive_rate": 0.4351,
+      "intended_contact_rate": 0.4183
+    },
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": {
+      "tactile_mean_energy": 10.128189086914062,
+      "tactile_median_energy": 1.4487552642822266,
+      "tactile_std_energy": 44.80990982055664,
+      "tactile_threshold": 46.25866508483887,
+      "num_episodes": 20,
+      "hdf5_path": "/workspace/data/libero_t/libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it.hdf5",
+      "tactile_symlog_threshold": 2.863922119140625,
+      "contact_positive_rate": 0.2867,
+      "intended_contact_rate": 0.2713
+    }
+  },
+  "ranked_by_tactile_energy": [
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+  ]
+}

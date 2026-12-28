@@ -200,7 +200,7 @@ class DiffusionPolicyHead(nn.Module):
             alpha_bar = self.alphas_cumprod[t_cur].to(dtype)
             sqrt_ab = torch.sqrt(alpha_bar)
             sqrt_omab = torch.sqrt((1.0 - alpha_bar).clamp(min=0.0))
-            x0_pred = (x - sqrt_omab * eps) / sqrt_ab.clamp(min=1e-6)
+            x0_pred = ((x - sqrt_omab * eps) / sqrt_ab.clamp(min=1e-6)).clamp(-3.0, 3.0)
 
             if i < steps - 1:
                 t_prev = int(step_indices[i + 1].item())

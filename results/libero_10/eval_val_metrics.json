@@ -1,0 +1,40 @@
+{
+  "split": "val (held-out episodes, 10 libero_10 tasks)",
+  "num_batches": 12,
+  "batch_size": 8,
+  "ddim_unclipped_x0_mse_vtwm_full": 4064.7362,
+  "ddim_clipped_3_0_mse_vtwm_full": 1.2303,
+  "ddim_clipped_3_0_mse_zero_tactile_inference": 1.3328,
+  "tactile_inference_relative_mse_reduction_pct": 7.69,
+  "intended_contact_classifier_acc": 0.9167,
+  "rollout_filter_avg_rejected_of_8": 0.292,
+  "latency_ms_per_sample_no_filter": 15.31,
+  "latency_ms_per_sample_with_filter": 18.75,
+  "rollout_filter_overhead_ms": 3.44,
+  "pretrain_final_val": {
+    "step": 3000,
+    "loss": 0.4908,
+    "loss_rec": 0.1847,
+    "loss_mask": 0.1988,
+    "loss_contrast": 2.067,
+    "rec_rgb_third": 0.0065,
+    "rec_rgb_wrist": 0.0083,
+    "rec_depth": 0.0001,
+    "rec_proprio": 0.001,
+    "rec_tactile": 0.0708,
+    "rec_contact": 0.4907
+  },
+  "finetune_final_val": {
+    "step": 2500,
+    "loss_diffusion": 0.1583
+  },
+  "closed_loop_libero_10_pre_clip_fix": {
+    "tasks_evaluated": 5,
+    "tasks_total": 10,
+    "rollouts_per_task": 3,
+    "successes": 0,
+    "total_rollouts": 15,
+    "success_rate_pct": 0.0,
+    "note": "Evaluated before discovering unclipped DDIM x0_pred explosion (MSE 4064.74 -> 1.2303 after clamp(-3, 3) fix in commit). Stopped on task 6 (STUDY_SCENE1) due to transient robosuite Panda mesh path error."
+  }
+}

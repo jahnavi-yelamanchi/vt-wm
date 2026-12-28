@@ -34,6 +34,7 @@ def test_diffusion_policy_loss_and_ddim_k8_sampling() -> None:
     samples = head.sample(cond, num_candidates=8)
     assert samples.shape == (2, 8, 8, 7)
     assert torch.isfinite(samples).all()
+    assert samples.abs().max().item() <= 3.0 + 1e-4
 
 
 def test_intended_contact_labeling_200ms_rule() -> None:

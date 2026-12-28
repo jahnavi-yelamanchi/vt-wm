@@ -180,7 +180,39 @@ See `src/vtwm/real/` for modular, mock-testable interfaces matching Section 5.3 
 
 ## Released Datasets & Checkpoints
 
-> **Status**: Phase 2 GPU generation and training on Vast.ai pending user approval. Google Drive links to the generated **LIBERO-T** dataset, verified **VT-WM** pretrained checkpoint, finetuned **Diffusion Policy** checkpoint, and closed-loop evaluation JSONs will be added here after Phase 2 completes.
+Generated and verified on a single **NVIDIA RTX 4090 (24.6 GB VRAM, `bf16`)**:
+
+- **Google Drive folder** (private by default — enable link sharing in Drive if publishing publicly):  
+  https://drive.google.com/drive/folders/1BGoGWsuWfg6PyXM7O4swT0MJhdYh3bCl
+- **LIBERO-T (`libero_10` / LIBERO-Long)**: all 10 tasks × 20 demos = **200 trajectories** (`7.9 GB`, `lzf` HDF5) with real MuJoCo fingertip contact forces, `contact_label` (> 2.5 N above the ~1.37 N 30-D noise floor), and `symlog` `intended_contact` labels (≥ 200 ms sustained contact).
+- **Training run**:
+  - VT-WM Pretraining (`3,000` steps, `46,650` train / `4,911` val windows, `tactile_symlog=true`, ImageNet ResNet-18 init): final val `rec_rgb_third=0.0065`, `rec_rgb_wrist=0.0083`, `rec_depth=0.0001`, `rec_proprio=0.0010`, `rec_tactile=0.0708`.
+  - VT-WM Diffusion Policy Finetuning (`vtwm_frozen`, `2,500` steps, `5.24M` trainable params): final val `loss_diffusion=0.1583`.
+
+### Measured Phase 2 Validation Metrics (`results/libero_10/eval_val_metrics.json`)
+
+| Metric (Held-Out `libero_10` Val Split) | Value |
+|---|---:|
+| DDIM Action MSE — unclipped `x0_pred` *(bug caught & fixed)* | `4064.74` |
+| **DDIM Action MSE — clipped `x0_pred ∈ [-3, 3]`, VT-WM (full)** | **`1.2303`** |
+| DDIM Action MSE — clipped `x0_pred ∈ [-3, 3]`, zero-tactile at inference | `1.3328` |
+| Relative MSE reduction from tactile at inference | **`−7.7%`** |
+| Intended-contact classifier accuracy (`[512→64→2]`) | **`91.67%`** |
+| Avg. candidates rejected by K=8 rollout filter | `0.292 / 8` |
+| Inference latency (no filter / with K=8 filter) | `15.31 ms` / `18.75 ms` (`+3.44 ms`) |
+
+> **Closed-loop note**: Initial closed-loop evaluation ran on 5/10 `libero_10` tasks (3 rollouts/task, `0/15` success before hitting a transient `robosuite` Panda mesh path error on `STUDY_SCENE1`) *prior* to fixing the unclipped DDIM `x0_pred` explosion (`MSE 4064.74 → 1.2303` after `.clamp(-3.0, 3.0)` in `src/vtwm/models/diffusion_policy.py`).
+
+### Artifact Manifest (`SHA256SUMS.txt`)
+
+| Artifact | Drive Subfolder | Size | SHA-256 |
+|---|---|---:|---|
+| `vtwm_pretrain_weights.pt` | `checkpoints/` | 333.6 MB | `30180a754d6a353640a2e8cda15f9792df4589b227fc8e5a30bebab6f5553d73` |
+| `vtwm_policy_weights.pt` | `checkpoints/` | 354.6 MB | `a22d254ce40add092d28bd67b39ba2fb81264e2695d39c3eb496a2b179c685c1` |
+| `pretrain_metrics.jsonl` | `checkpoints/` | 43 KB | `f5c6522561df7da08cfb38ada27109efc9ccc3459d75031484fedfd15a2f71da` |
+| `finetune_metrics.jsonl` | `checkpoints/` | 11 KB | `593923b88baa3cd296016a6d9f4afbc674a63489d41173ad26ef002bc8d66b12` |
+| `eval_val_metrics.json` | `checkpoints/` | 1 KB | See `results/libero_10/eval_val_metrics.json` |
+| `libero_10/*.hdf5` (10 tasks, 200 demos) + `summary.json` | `libero_t_libero10/` | 7.9 GB | `summary.json`: `28db7368c0c73f0ccc74f37db77686ba49b7d880e756d7eae16740e1a9497618` |
 
 ---
 
