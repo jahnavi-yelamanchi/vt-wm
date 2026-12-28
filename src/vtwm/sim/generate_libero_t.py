@@ -99,12 +99,13 @@ def convert_suite_to_libero_t(
             if max_demos_per_task is not None:
                 demo_keys = demo_keys[:max_demos_per_task]
 
+            # Reset once per task environment to avoid robosuite/EGL render context leaks.
+            env.reset()
             for demo_key in tqdm(demo_keys, desc=f"{suite}/{task_name}"):
                 src_ep = src["data"][demo_key]
                 states = src_ep["states"][:]
                 actions = src_ep["actions"][:].astype(np.float32)
 
-                env.reset()
                 sensor.reset()
                 sim = env.sim
 
@@ -151,6 +152,7 @@ def convert_suite_to_libero_t(
                     task_name=task_name,
                 )
                 write_episode_to_hdf5(dst, demo_key, ep, compression=compression)
+                dst.flush()
 
             stats = finalize_dataset_attributes(
                 dst,
@@ -191,8 +193,10 @@ def main() -> None:
     parser.add_argument("--max-tasks", type=int, default=None)
     parser.add_argument("--max-demos-per-task", type=int, default=None)
     parser.add_argument("--rgb-size", type=int, default=DEFAULT_RGB_SIZE)
+    parser.add_argument("--compression", type=str, default="lzf", choices=["gzip", "lzf", "none"])
     args = parser.parse_args()
 
+    comp = None if args.compression == "none" else args.compression
     summary = convert_suite_to_libero_t(
         suite=args.suite,
         output_dir=args.output_dir,
@@ -200,6 +204,7 @@ def main() -> None:
         max_tasks=args.max_tasks,
         max_demos_per_task=args.max_demos_per_task,
         rgb_size=args.rgb_size,
+        compression=comp,
     )
     print(f"Saved LIBERO-T summary for {len(summary['tasks'])} tasks.")
 

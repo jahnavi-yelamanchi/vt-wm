@@ -94,6 +94,7 @@ class SimulatedTactileSensor:
         self._left_buf: deque[np.ndarray] = deque(maxlen=self.history_len)
         self._right_buf: deque[np.ndarray] = deque(maxlen=self.history_len)
         self._step_counter = 0
+        self._cached_geom_lookup: tuple[int, tuple[list[int], list[int], int | None, int | None]] | None = None
         self.reset()
 
     def reset(self) -> None:
@@ -104,6 +105,7 @@ class SimulatedTactileSensor:
             self._left_buf.append(zero.copy())
             self._right_buf.append(zero.copy())
         self._step_counter = 0
+        self._cached_geom_lookup = None
 
     def push_raw_sample(self, left_15d: np.ndarray, right_15d: np.ndarray, add_noise: bool = True) -> None:
         """Append one 100 Hz reading for each fingertip (adds calibrated Gaussian noise)."""
@@ -155,7 +157,11 @@ class SimulatedTactileSensor:
 
         import mujoco  # type: ignore[import-not-found]
 
-        left_ids, right_ids, left_pad, right_pad = self._find_finger_geom_ids(model)
+        if self._cached_geom_lookup is not None and self._cached_geom_lookup[0] == id(model):
+            left_ids, right_ids, left_pad, right_pad = self._cached_geom_lookup[1]
+        else:
+            left_ids, right_ids, left_pad, right_pad = self._find_finger_geom_ids(model)
+            self._cached_geom_lookup = (id(model), (left_ids, right_ids, left_pad, right_pad))
         left_set = set(left_ids)
         right_set = set(right_ids)
         left_contacts: list[ContactSample] = []
