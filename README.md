@@ -7,8 +7,12 @@ Official public code release for the NYU Tandon School of Engineering Master's T
 > Advisors: Prof. Ludovic Righetti & Prof. Lerrel Pinto  
 > Department of Electrical and Computer Engineering, New York University
 
+[![Project Page](https://img.shields.io/badge/Project_Page-vt--wm-209cee.svg)](https://jahnavi-yelamanchi.github.io/vt-wm/)
 [![CI](https://github.com/jahnavi-yelamanchi/vt-wm/actions/workflows/ci.yml/badge.svg)](https://github.com/jahnavi-yelamanchi/vt-wm/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jahnavi-yelamanchi/vt-wm)](https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.1.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**[Project Page](https://jahnavi-yelamanchi.github.io/vt-wm/)** · **[LIBERO-T Dataset (Google Drive)](https://drive.google.com/drive/folders/1PrTdQ-bgsQWBrkCvfhu4hYsqQBPgNyUR)** · **[Pretrained Checkpoints](https://drive.google.com/drive/folders/13AgCd-7rV_BC9P6uAWzn1u6-974lZLZY)** · **[Release v0.1.0](https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.1.0)**
 
 ---
 
@@ -16,25 +20,9 @@ Official public code release for the NYU Tandon School of Engineering Master's T
 
 Vision-only manipulation policies struggle when contact is the dominant signal (occluded handles, insertion, zippers, deformable cloth). **VT-WM** learns a continuous-latent **visuo-tactile world model** over heterogeneous sensory streams:
 
-```text
-  RGB (3rd person, 30 Hz, 224x224x3) ─► ResNet-18 (R3M) + MLP ─┐
-  RGB (wrist,      30 Hz, 224x224x3) ─► ResNet-18 (R3M) + MLP ─┤
-  Depth (3rd,      30 Hz, 224x224x1) ─► 4-conv CNN + MLP      ─┼─► 6 tokens/step (D=512)
-  Proprio (1k→100→30 Hz, 21-D)       ─► MLP [21→256→512]      ─┤    × T=16 timesteps
-  Tactile Left  (100 Hz, 32×15)      ─► 1D Causal CNN + MLP   ─┤         │
-  Tactile Right (100 Hz, 32×15)      ─► 1D Causal CNN + MLP   ─┘         ▼
-                                                            Block-Causal Transformer
-                                                            (12L, D=512, H=8, Pre-Norm)
-                                                            [or Mamba-12L ablation]
-                                                                 │            │
-                                  ┌──────────────────────────────┘            └──────────────────────────┐
-                                  ▼                                                                      ▼
-                Pretraining Decoders & Losses                                     Downstream Policy & Filter
-         • Next-step reconstruction (L_rec, λ=1.0)                       • Frozen (or unfrozen) pooled z̄_1:t
-         • 60% per-modality masked prediction (L_mask, λ=0.5)            • Diffusion Policy head (H=8, 16-step DDIM)
-         • Cross-modal InfoNCE (L_contrast, λ=0.1, τ=0.07)               • Contact-Phase Classifier [512→64→2]
-                                                                         • K=8 1-step rollout filter
-```
+<p align="center">
+  <img src="docs/static/images/architecture.png" alt="VT-WM Architecture Overview" width="100%">
+</p>
 
 ### Observation Modalities (Table 4.1)
 
@@ -182,12 +170,19 @@ See `src/vtwm/real/` for modular, mock-testable interfaces matching Section 5.3 
 
 Generated and verified on a single **NVIDIA RTX 4090 (24.6 GB VRAM, `bf16`)**:
 
-- **Google Drive folder** (private by default — enable link sharing in Drive if publishing publicly):  
+- **Google Drive folder** (public read-only):  
   https://drive.google.com/drive/folders/1BGoGWsuWfg6PyXM7O4swT0MJhdYh3bCl
 - **LIBERO-T (`libero_10` / LIBERO-Long)**: all 10 tasks × 20 demos = **200 trajectories** (`7.9 GB`, `lzf` HDF5) with real MuJoCo fingertip contact forces, `contact_label` (> 2.5 N above the ~1.37 N 30-D noise floor), and `symlog` `intended_contact` labels (≥ 200 ms sustained contact).
 - **Training run**:
   - VT-WM Pretraining (`3,000` steps, `46,650` train / `4,911` val windows, `tactile_symlog=true`, ImageNet ResNet-18 init): final val `rec_rgb_third=0.0065`, `rec_rgb_wrist=0.0083`, `rec_depth=0.0001`, `rec_proprio=0.0010`, `rec_tactile=0.0708`.
   - VT-WM Diffusion Policy Finetuning (`vtwm_frozen`, `2,500` steps, `5.24M` trainable params): final val `loss_diffusion=0.1583`.
+
+<p align="center">
+  <img src="docs/static/images/training_curves.png" alt="VT-WM Training Curves" width="100%">
+</p>
+<p align="center">
+  <img src="docs/static/images/tactile_energy_ranking.png" alt="LIBERO-T Tactile Energy Ranking" width="100%">
+</p>
 
 ### Measured Phase 2 Validation Metrics (`results/libero_10/eval_val_metrics.json`)
 

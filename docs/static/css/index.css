@@ -1,0 +1,268 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background-color: #ffffff;
+  color: #4a4a4a;
+  line-height: 1.65;
+}
+
+.publication-title {
+  font-family: 'Google Sans', sans-serif;
+  color: #363636;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', sans-serif;
+  color: #363636;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+  margin-right: 0.35em;
+}
+
+.affiliation-block {
+  display: inline-block;
+  margin: 0 0.65em;
+}
+
+.publication-venue {
+  color: #555555;
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+.publication-links {
+  margin-top: 1.25rem;
+}
+
+.link-block {
+  display: inline-block;
+  margin: 0.25rem;
+}
+
+.link-block a.button.is-dark {
+  background-color: #363636;
+  color: #ffffff;
+  border: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.link-block a.button.is-dark:hover {
+  background-color: #209cee;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.dnerf {
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
+.teaser .hero-body {
+  padding-top: 0.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.abstract.is-light {
+  background-color: #f5f5f5;
+}
+
+.full-width-media {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.tq-width-media {
+  width: 82%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.half-width-media {
+  width: 55%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.section-heading {
+  font-family: 'Google Sans', sans-serif;
+  color: #363636;
+  margin-bottom: 0.85rem !important;
+}
+
+.media-caption {
+  font-size: 0.9rem;
+  color: #666666;
+  margin-top: 0.55rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.video-card-title {
+  font-family: 'Google Sans', sans-serif;
+  color: #363636;
+  margin-bottom: 0.5rem !important;
+  text-align: center;
+}
+
+/* Crisp booktabs-style academic tables */
+.academic-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem auto 1.75rem auto;
+}
+
+table.academic-table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.93rem;
+  color: #2b2b2b;
+  min-width: 520px;
+  border-top: 2px solid #2b2b2b;
+  border-bottom: 2px solid #2b2b2b;
+}
+
+table.academic-table.is-narrow-table {
+  min-width: 440px;
+}
+
+table.academic-table thead th {
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1.2px solid #2b2b2b;
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.academic-table thead th:first-child,
+table.academic-table tbody td:first-child {
+  text-align: left;
+}
+
+table.academic-table tbody td {
+  padding: 0.42rem 0.9rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.academic-table tbody tr.row-highlight {
+  background-color: #f0f7ff;
+  font-weight: 600;
+}
+
+table.academic-table tbody tr.row-divider td {
+  border-top: 1px solid #cbd5e1;
+}
+
+table.academic-table tbody tr.row-delta td {
+  color: #0f766e;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+table.academic-table tbody td.group-col {
+  text-align: left;
+  font-weight: 600;
+  color: #363636;
+  border-right: 1px solid #e2e8f0;
+}
+
+.bibtex-wrap {
+  position: relative;
+}
+
+.bibtex-wrap pre {
+  background-color: #f5f5f5;
+  color: #2b2b2b;
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.84rem;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+}
+
+.copy-bibtex-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #363636;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-bibtex-btn:hover {
+  background-color: #363636;
+  color: #ffffff;
+  border-color: #363636;
+}
+
+.note-callout {
+  background-color: #f8fafc;
+  border-left: 3px solid #209cee;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: #475569;
+  margin: 0.5rem auto 1.5rem auto;
+  border-radius: 0 4px 4px 0;
+  max-width: 820px;
+}
+
+.footer {
+  background-color: #fafafa;
+  padding: 2.5rem 1.5rem 3rem;
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: hsl(204, 86%, 53%);
+}
+
+@media screen and (max-width: 768px) {
+  .tq-width-media,
+  .half-width-media {
+    width: 100%;
+  }
+
+  .publication-title {
+    font-size: 1.75rem !important;
+  }
+
+  table.academic-table {
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+
+  table.academic-table thead th,
+  table.academic-table tbody td {
+    padding: 0.35rem 0.45rem;
+  }
+}

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visuo-Tactile World Models for Dexterous Manipulation: From Simulation Benchmarks to Real-World Skin Sensing — NYU Tandon M.S. Thesis (May 2026)">
+  <meta name="keywords" content="VT-WM, world models, tactile sensing, AnySkin, LIBERO-T, diffusion policy, dexterous manipulation">
+  <title>VT-WM: Visuo-Tactile World Models for Dexterous Manipulation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              Visuo-Tactile World Models for Dexterous Manipulation: From Simulation Benchmarks to Real-World Skin Sensing
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://github.com/jahnavi-yelamanchi">Jahnavi Yelamanchi</a><sup>1†</sup>,
+              </span>
+              <span class="author-block">
+                Ludovic Righetti<sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Lerrel Pinto<sup>2</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors" style="margin-top: 0.35rem;">
+              <span class="affiliation-block"><sup>1</sup>NYU Tandon School of Engineering</span>
+              <span class="affiliation-block"><sup>2</sup>NYU Courant Institute</span>
+            </div>
+
+            <div class="is-size-6 publication-venue">
+              Master of Science Thesis (Computer Engineering) &middot; May 2026
+            </div>
+
+            <div class="is-size-6 publication-authors" style="margin-top: 0.25rem;">
+              <sup>†</sup>Corresponding author:
+              <a href="mailto:jahnaviyelamanchi03@gmail.com">jahnaviyelamanchi03@gmail.com</a>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://github.com/jahnavi-yelamanchi/vt-wm" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://drive.google.com/drive/folders/1PrTdQ-bgsQWBrkCvfhu4hYsqQBPgNyUR" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>LIBERO-T Data</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://drive.google.com/drive/folders/13AgCd-7rV_BC9P6uAWzn1u6-974lZLZY" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-box-archive"></i></span>
+                    <span>Checkpoints</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.1.0" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-tag"></i></span>
+                    <span>Release v0.1.0</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#BibTeX" class="button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-google-scholar"></i></span>
+                    <span>BibTeX</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEASER -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <video id="vtwm-teaser" class="full-width-media" controls autoplay muted loop playsinline preload="metadata">
+          <source src="./static/videos/vtwm_teaser.mp4" type="video/mp4">
+        </video>
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          <span class="dnerf">VT-WM</span> learns a continuous-latent visuo-tactile world model over RGB-D, proprioception, and raw 100 Hz tactile streams&mdash;improving LIBERO-Long by <strong>+14.2% relative</strong> over vision-only pretraining and raising real-world Franka + AnySkin success from <strong>38% to 61%</strong> (<strong>63%</strong> with rollout filtering).
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSTRACT -->
+  <section class="section hero abstract is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 section-heading">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Dexterous manipulation under visual occlusion remains a central open problem in robot learning. Vision alone is insufficient when contact is the dominant signal, but tactile sensors have historically been brittle, expensive, or task-specific, limiting the scale at which we can train multimodal policies. This thesis develops <span class="dnerf">VT-WM</span>, a visuo-tactile world model framework that predicts future sensory observations from past visual and tactile streams, and uses these predictions to drive imitation-learning policies for contact-rich tasks. We propose a transformer-based world model that consumes RGB images, depth, 5-axis tactile signals at 100 Hz, and proprioception, and produces both reconstructive and contrastive predictions of the next sensory state. We establish a simulation-to-reality pipeline starting from the LIBERO benchmark&mdash;extended with simulated fingertip contact forces as <span class="dnerf">LIBERO-T</span>&mdash;and extending to a real Franka-arm platform instrumented with Intel RealSense RGB-D cameras and AnySkin magnetometer-based tactile sensors. On LIBERO, our visuo-tactile pretraining yields a relative improvement of 14.2% over a vision-only world-model baseline on the Long split. On the real platform, the world model raises average success rate from 38% to 61% across five contact-rich tasks (63% with a 1-step tactile rollout filter), with the largest gains under visual occlusion.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="section">
+    <div class="container is-max-desktop">
+
+      <!-- METHOD OVERVIEW -->
+      <div class="content">
+        <h2 class="title is-3 section-heading">Method Overview</h2>
+        <img src="./static/images/architecture.png" alt="VT-WM Architecture Overview" class="full-width-media">
+        <p class="media-caption">
+          Overview of <span class="dnerf">VT-WM</span>: <strong>(A)</strong> heterogeneous multi-rate encoders preserving raw 100 Hz tactile transients, <strong>(B)</strong> a 12-layer block-causal temporal transformer pretrained with reconstruction, 60% per-modality masking, and cross-modal InfoNCE, and <strong>(C)</strong> a downstream Diffusion Policy head paired with a K=8 1-step tactile rollout filter.
+        </p>
+        <p>
+          All six streams are embedded into 512-D tokens per timestep over a 16-step context window (533 ms at 30 Hz, 96 tokens total). Unlike standard downsampled fusion, the left and right tactile encoders apply a strictly causal 1D CNN (kernel 5, channels 32&ndash;64&ndash;128 with per-timestep channel LayerNorm) directly over the last 32 raw 100 Hz samples (320 ms) so contact onsets are never blurred by linear interpolation. At deployment, a 2-layer contact-phase classifier and 1-step world-model rollout reject candidate action chunks predicted to cause unintended hard contacts, adding only <strong>3.4 ms</strong> per batched query on an RTX 4090.
+        </p>
+      </div>
+
+      <!-- LIBERO-T MULTIMODAL DEMOS (2x2 GRID) -->
+      <div class="content" style="margin-top: 3rem;">
+        <h2 class="title is-3 section-heading">LIBERO-T Multimodal Demonstrations</h2>
+        <p>
+          <span class="dnerf">LIBERO-T</span> extends official LIBERO demonstrations with a 5&times;1 fingertip patch force proxy derived from MuJoCo contact normal and tangential forces with calibrated Gaussian noise (&sigma; = 0.05 &middot; F<sub>typ</sub>). Below are four representative <code>libero_10</code> tasks showing synchronized 3rd-person RGB, wrist RGB, depth, and live symlog tactile energy traces with per-task contact thresholds (&tau;<sub>task</sub> = median + 1.0 &middot; std).
+        </p>
+
+        <div class="columns is-centered" style="margin-top: 1rem;">
+          <div class="column">
+            <h3 class="title is-5 video-card-title">Stove &amp; Moka Pot (Kitchen 3)</h3>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/task_stove_moka.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column">
+            <h3 class="title is-5 video-card-title">Bowl in Bottom Drawer (Kitchen 4)</h3>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/task_bowl_drawer.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="columns is-centered">
+          <div class="column">
+            <h3 class="title is-5 video-card-title">Book in Caddy (Study 1)</h3>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/task_book_caddy.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column">
+            <h3 class="title is-5 video-card-title">Soup &amp; Cheese in Basket (LR 1)</h3>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/task_soup_basket.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAINING & DATASET DIAGNOSTICS -->
+      <div class="content" style="margin-top: 3rem;">
+        <h2 class="title is-3 section-heading">Training &amp; Dataset Diagnostics</h2>
+        <p>
+          Measured diagnostics from the open-source <span class="dnerf">VT-WM</span> release trained on 200 <code>libero_10</code> <span class="dnerf">LIBERO-T</span> trajectories (46,650 train / 4,911 held-out val windows) on a single RTX 4090 in <code>bf16</code>.
+        </p>
+
+        <figure class="has-text-centered" style="margin: 1.5rem 0 2rem 0;">
+          <img src="./static/images/training_curves.png" alt="VT-WM Pretraining and Finetuning Loss Curves" class="full-width-media">
+          <figcaption class="media-caption">
+            <strong>Left:</strong> VT-WM pretraining losses across 3,000 steps (val <code>rec_rgb_third=0.0065</code>, <code>rec_depth=0.0001</code>, <code>rec_proprio=0.0010</code>, <code>rec_tactile=0.0708</code>).
+            <strong>Right:</strong> Frozen-trunk Diffusion Policy &epsilon;-MSE (val <code>0.1583</code>) and intended-contact classifier CE loss across 2,500 steps.
+          </figcaption>
+        </figure>
+
+        <figure class="has-text-centered" style="margin: 1.5rem 0;">
+          <img src="./static/images/tactile_energy_ranking.png" alt="Per-Task LIBERO-T Tactile Energy Ranking" class="full-width-media">
+          <figcaption class="media-caption">
+            Per-task symlog tactile energy threshold (&tau;<sub>task</sub>) and active gripper contact rate (&gt; 2.5 N above the ~1.37 N 30-D Gaussian noise floor) across all 10 <code>libero_10</code> tasks.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- EXPERIMENTAL RESULTS -->
+      <div class="content" style="margin-top: 3rem;">
+        <h2 class="title is-3 section-heading">Experimental Results</h2>
+        <p>
+          Tables 1&ndash;3 report the full thesis benchmark and real-world evaluations (3 seeds &times; 100 rollouts/task on LIBERO; 25 rollouts/cell on the Franka Emika Panda + AnySkin platform). Table 4 summarizes verification metrics for the released open-source RTX 4090 checkpoint.
+        </p>
+
+        <!-- TABLE 1: LIBERO -->
+        <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Table 1. LIBERO Success Rates (%, Thesis Table 5.1)</h3>
+        <div class="academic-table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Spatial</th>
+                <th>Object</th>
+                <th>Goal</th>
+                <th>Long</th>
+                <th>Avg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Scratch BC</td>
+                <td>48.3 &plusmn; 2.1</td>
+                <td>52.7 &plusmn; 1.8</td>
+                <td>44.9 &plusmn; 2.4</td>
+                <td>24.6 &plusmn; 3.1</td>
+                <td>42.6</td>
+              </tr>
+              <tr>
+                <td>R3M BC</td>
+                <td>63.8 &plusmn; 1.6</td>
+                <td>68.4 &plusmn; 1.4</td>
+                <td>58.2 &plusmn; 1.9</td>
+                <td>36.1 &plusmn; 2.5</td>
+                <td>56.6</td>
+              </tr>
+              <tr>
+                <td>VT-WM (no tactile) BC</td>
+                <td>69.5 &plusmn; 1.3</td>
+                <td>72.9 &plusmn; 1.5</td>
+                <td>62.7 &plusmn; 1.7</td>
+                <td>40.4 &plusmn; 2.2</td>
+                <td>61.4</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>VT-WM (full) BC</td>
+                <td>74.1 &plusmn; 1.2</td>
+                <td>76.3 &plusmn; 1.3</td>
+                <td>67.9 &plusmn; 1.5</td>
+                <td>46.2 &plusmn; 2.0</td>
+                <td>66.1</td>
+              </tr>
+              <tr class="row-divider row-delta">
+                <td>&Delta; over R3M (rel.)</td>
+                <td>+16.1%</td>
+                <td>+11.5%</td>
+                <td>+16.7%</td>
+                <td>+28.0%</td>
+                <td>+16.8%</td>
+              </tr>
+              <tr class="row-delta">
+                <td>&Delta; over no-tactile (rel.)</td>
+                <td>+6.6%</td>
+                <td>+4.7%</td>
+                <td>+8.3%</td>
+                <td>+14.4%</td>
+                <td>+7.7%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TABLE 2: REAL-WORLD -->
+        <h3 class="title is-4 has-text-centered">Table 2. Real-World Franka + AnySkin Success Rates (%, Thesis Table 5.3)</h3>
+        <div class="academic-table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Peg</th>
+                <th>USB</th>
+                <th>Drawer</th>
+                <th>Cloth</th>
+                <th>Zipper</th>
+                <th>Avg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vision-only BC</td>
+                <td>60</td><td>44</td><td>24</td><td>36</td><td>28</td><td>38</td>
+              </tr>
+              <tr>
+                <td>ACT</td>
+                <td>64</td><td>48</td><td>28</td><td>40</td><td>32</td><td>42</td>
+              </tr>
+              <tr>
+                <td>Diffusion Policy</td>
+                <td>68</td><td>52</td><td>32</td><td>44</td><td>36</td><td>46</td>
+              </tr>
+              <tr>
+                <td>VT-WM (vision only)</td>
+                <td>72</td><td>56</td><td>40</td><td>48</td><td>40</td><td>51</td>
+              </tr>
+              <tr>
+                <td>VT-WM (full)</td>
+                <td>84</td><td>72</td><td>60</td><td>60</td><td>52</td><td>61</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>VT-WM (full) + rollout filter</td>
+                <td>84</td><td>76</td><td>60</td><td>60</td><td>56</td><td>63</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TABLE 3: ABLATIONS -->
+        <h3 class="title is-4 has-text-centered">Table 3. Key Ablations (Thesis Tables 5.5, 5.6, 5.8)</h3>
+        <div class="academic-table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Variant</th>
+                <th>LIBERO-Long</th>
+                <th>Real Avg</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="group-col" rowspan="3">Tactile Channel</td>
+                <td>No tactile (zero train &amp; inf.)</td>
+                <td>40.4</td>
+                <td>51</td>
+              </tr>
+              <tr>
+                <td>Tactile at train only (zero inf.)</td>
+                <td>41.9</td>
+                <td>53</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>Tactile at both (full)</td>
+                <td>46.2</td>
+                <td>61</td>
+              </tr>
+              <tr class="row-divider">
+                <td class="group-col" rowspan="3">Loss Terms</td>
+                <td>&minus; Contrastive (&lambda;<sub>contrast</sub> = 0)</td>
+                <td>44.7</td>
+                <td>58</td>
+              </tr>
+              <tr>
+                <td>&minus; Masked pred. (&lambda;<sub>mask</sub> = 0)</td>
+                <td>42.1</td>
+                <td>55</td>
+              </tr>
+              <tr>
+                <td>&minus; Reconstruction (&lambda;<sub>rec</sub> = 0)</td>
+                <td>38.6</td>
+                <td>49</td>
+              </tr>
+              <tr class="row-divider">
+                <td class="group-col" rowspan="3">Trunk Arch.</td>
+                <td>Transformer-6L</td>
+                <td>42.8</td>
+                <td>56</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>Transformer-12L (default)</td>
+                <td>46.2</td>
+                <td>61</td>
+              </tr>
+              <tr>
+                <td>Mamba-12L</td>
+                <td>45.1</td>
+                <td>59</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TABLE 4: RELEASED CHECKPOINT VERIFICATION -->
+        <h3 class="title is-4 has-text-centered">Table 4. Released Open-Source Checkpoint Validation (<code>libero_10</code>)</h3>
+        <div class="academic-table-wrap">
+          <table class="academic-table is-narrow-table">
+            <thead>
+              <tr>
+                <th>Metric (Held-Out Val Split)</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DDIM Action MSE &mdash; unclipped <code>x0_pred</code> <em>(fixed)</em></td>
+                <td>4064.74</td>
+              </tr>
+              <tr class="row-highlight">
+                <td>DDIM Action MSE &mdash; clipped <code>[-3, 3]</code>, VT-WM (full)</td>
+                <td>1.2303</td>
+              </tr>
+              <tr>
+                <td>DDIM Action MSE &mdash; clipped <code>[-3, 3]</code>, zero-tactile inf.</td>
+                <td>1.3328</td>
+              </tr>
+              <tr class="row-delta">
+                <td>Relative MSE reduction from tactile at inference</td>
+                <td>&minus;7.7%</td>
+              </tr>
+              <tr>
+                <td>Intended-contact classifier accuracy</td>
+                <td>91.67%</td>
+              </tr>
+              <tr>
+                <td>Avg. K=8 rollout-filter rejections</td>
+                <td>0.292 / 8</td>
+              </tr>
+              <tr>
+                <td>Inference latency (no filter / K=8 filter)</td>
+                <td>15.31 / 18.75 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-callout">
+          <strong>Reproducibility note:</strong> During release verification, inspecting the trained checkpoint caught an unclipped DDIM <code>x0_pred</code> extrapolation spike (MSE <code>4064.74 &rarr; 1.2303</code> once clamped to <code>[-3, 3]</code> in <code>src/vtwm/models/diffusion_policy.py</code>). Pre-fix closed-loop rollouts on the first 5 <code>libero_10</code> tasks scored <code>0/15</code> before hitting a transient <code>robosuite</code> mesh lookup issue on <code>STUDY_SCENE1</code>. Updated closed-loop rollouts with the DDIM fix and expanded LIBERO-T suites are tracked in the repository roadmap.
+        </div>
+      </div>
+
+      <!-- BIBTEX -->
+      <div class="content" id="BibTeX" style="margin-top: 3rem;">
+        <h2 class="title is-3 section-heading">BibTeX</h2>
+        <div class="bibtex-wrap">
+          <button class="copy-bibtex-btn" id="copy-bibtex-btn" type="button">Copy</button>
+          <pre><code id="bibtex-code">@mastersthesis{yelamanchi2026vtwm,
+  title  = {Visuo-Tactile World Models for Dexterous Manipulation:
+            From Simulation Benchmarks to Real-World Skin Sensing},
+  author = {Yelamanchi, Jahnavi},
+  school = {New York University, Tandon School of Engineering},
+  year   = {2026},
+  month  = {May},
+  url    = {https://github.com/jahnavi-yelamanchi/vt-wm}
+}</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8 has-text-centered">
+          <div class="content">
+            <p>
+              Code released under the <a href="https://github.com/jahnavi-yelamanchi/vt-wm/blob/main/LICENSE">MIT License</a>.
+              This website is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template (CC BY-SA 4.0).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-bibtex-btn');
+      var code = document.getElementById('bibtex-code');
+      if (btn && code) {
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(code.textContent).then(function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
