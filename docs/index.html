@@ -74,9 +74,9 @@
                   </a>
                 </span>
                 <span class="link-block">
-                  <a href="https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.1.0" class="external-link button is-normal is-rounded is-dark">
+                  <a href="https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.2.0" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-tag"></i></span>
-                    <span>Release v0.1.0</span>
+                    <span>Release v0.2.0</span>
                   </a>
                 </span>
                 <span class="link-block">
@@ -427,7 +427,115 @@
           </table>
         </div>
         <div class="note-callout">
-          <strong>Reproducibility note:</strong> During release verification, inspecting the trained checkpoint caught an unclipped DDIM <code>x0_pred</code> extrapolation spike (MSE <code>4064.74 &rarr; 1.2303</code> once clamped to <code>[-3, 3]</code> in <code>src/vtwm/models/diffusion_policy.py</code>). Pre-fix closed-loop rollouts on the first 5 <code>libero_10</code> tasks scored <code>0/15</code> before hitting a transient <code>robosuite</code> mesh lookup issue on <code>STUDY_SCENE1</code>. Updated closed-loop rollouts with the DDIM fix and expanded LIBERO-T suites are tracked in the repository roadmap.
+          <strong>DDIM clipping fix &amp; reproducibility:</strong> Inspecting the trained checkpoint caught an unclipped DDIM <code>x0_pred</code> extrapolation spike (MSE <code>4064.74 &rarr; 1.2303</code> once clamped to <code>[-3, 3]</code> in <code>src/vtwm/models/diffusion_policy.py</code>). Multi-task <code>libero_10</code> rollouts ran cleanly across all 10/10 tasks in isolated subprocesses (<code>0/30</code> without language conditioning after 2,500 steps on 20 demos/task).
+        </div>
+
+        <!-- TABLE 5: PHASE B CLOSED-LOOP HEAD-TO-HEAD -->
+        <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Table 5. Closed-Loop Head-to-Head on <code>libero_spatial</code> Task 0 (DDIM-Fixed)</h3>
+        <div class="academic-table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Policy (18 train demos, 1,000 steps)</th>
+                <th>Trainable Params</th>
+                <th>Rollouts</th>
+                <th>Success Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>VT-WM (full, frozen <code>libero_10</code> trunk)</td>
+                <td>5.24M</td>
+                <td>20 (2 seeds)</td>
+                <td>25.0% (5/20)</td>
+              </tr>
+              <tr>
+                <td>VT-WM (zero tactile at inference)</td>
+                <td>5.24M</td>
+                <td>10</td>
+                <td>10.0% (1/10)</td>
+              </tr>
+              <tr>
+                <td>VT-WM (full) + K=8 min-energy filter</td>
+                <td>5.24M</td>
+                <td>10</td>
+                <td>0.0% (0/10)</td>
+              </tr>
+              <tr>
+                <td>Vision-Only BC (unfrozen ImageNet ResNet-18)</td>
+                <td>29.5M</td>
+                <td>20 (2 seeds)</td>
+                <td>70.0% (14/20)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-callout">
+          <strong>Key findings:</strong> Zeroing tactile at inference drops frozen cross-suite <span class="dnerf">VT-WM</span> success from <strong>25% &rarr; 10%</strong> (2.5&times; drop), confirming real closed-loop tactile use. Unfrozen Vision-Only BC (5.6&times; more trainable parameters) excels on a single visually unoccluded tabletop task, whereas <span class="dnerf">VT-WM</span>'s min-energy rollout filter can reject contact-initiating chunks on small 18-demo sets (<code>0.216/8</code> rejected, <code>90.6 ms/query</code>).
+        </div>
+
+        <!-- CLOSED-LOOP ROLLOUT VIDEOS -->
+        <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Closed-Loop Policy Rollouts (<code>libero_spatial</code> Task 0)</h3>
+        <div class="columns is-centered" style="margin-top: 0.75rem;">
+          <div class="column">
+            <h4 class="title is-6 video-card-title">VT-WM (full) &mdash; Frozen Trunk (25%)</h4>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/rollout_spatial_vtwm.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column">
+            <h4 class="title is-6 video-card-title">Vision-Only BC &mdash; Unfrozen (70%)</h4>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/rollout_spatial_vision_bc.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="column">
+            <h4 class="title is-6 video-card-title">VT-WM + K=8 Filter (0%)</h4>
+            <video class="full-width-media" autoplay muted loop playsinline preload="metadata">
+              <source src="./static/videos/rollout_spatial_vtwm_filter.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <!-- ALL 4 LIBERO-T SUITES -->
+        <h3 class="title is-4 has-text-centered" style="margin-top: 2.25rem;">Released LIBERO-T Benchmark (40 Tasks / 800 Trajectories, 20.3 GB)</h3>
+        <div class="academic-table-wrap">
+          <table class="academic-table is-narrow-table">
+            <thead>
+              <tr>
+                <th>Suite</th>
+                <th>Tasks &times; Demos</th>
+                <th>Size</th>
+                <th>Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>libero_10</code> (Long)</td>
+                <td>10 &times; 20 (200)</td>
+                <td>7.9 GB</td>
+                <td><a href="https://drive.google.com/drive/folders/1PrTdQ-bgsQWBrkCvfhu4hYsqQBPgNyUR">Google Drive</a></td>
+              </tr>
+              <tr>
+                <td><code>libero_spatial</code></td>
+                <td>10 &times; 20 (200)</td>
+                <td>3.9 GB</td>
+                <td><a href="https://drive.google.com/drive/folders/1xaHBcanjq1ULHwf1W04NvQGN9YwsglIj">Google Drive</a></td>
+              </tr>
+              <tr>
+                <td><code>libero_object</code></td>
+                <td>10 &times; 20 (200)</td>
+                <td>4.8 GB</td>
+                <td><a href="https://drive.google.com/drive/folders/1Ee2-fAxnAtC-EtomneNX77zWB4LgDPV6">Google Drive</a></td>
+              </tr>
+              <tr>
+                <td><code>libero_goal</code></td>
+                <td>10 &times; 20 (200)</td>
+                <td>3.7 GB</td>
+                <td><a href="https://drive.google.com/drive/folders/1_oK6FHPLphxzSGbwGwXuxEwibM-Nxogj">Google Drive</a></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 

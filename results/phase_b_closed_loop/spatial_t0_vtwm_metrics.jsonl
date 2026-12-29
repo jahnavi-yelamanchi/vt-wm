@@ -1,0 +1,13 @@
+{"step": 1, "split": "train", "elapsed_s": 9.7, "loss_diffusion": 1.19866943359375, "loss_intended_contact": 0.6689453125, "loss": 1.26556396484375, "lr_head": 1.25e-06}
+{"step": 100, "split": "train", "elapsed_s": 53.189, "loss_diffusion": 0.2531203329563141, "loss_intended_contact": 0.269378662109375, "loss": 0.28005820512771606, "lr_head": 9.989479922268588e-05}
+{"step": 200, "split": "train", "elapsed_s": 98.349, "loss_diffusion": 0.3553561270236969, "loss_intended_contact": 0.16314315795898438, "loss": 0.3716704547405243, "lr_head": 9.592832005709448e-05}
+{"step": 300, "split": "train", "elapsed_s": 145.706, "loss_diffusion": 0.34028375148773193, "loss_intended_contact": 0.10574150085449219, "loss": 0.3508579134941101, "lr_head": 8.665812319404643e-05}
+{"step": 400, "split": "train", "elapsed_s": 191.008, "loss_diffusion": 0.31574541330337524, "loss_intended_contact": 0.15972042083740234, "loss": 0.33171746134757996, "lr_head": 7.315471387084056e-05}
+{"step": 500, "split": "train", "elapsed_s": 239.151, "loss_diffusion": 0.2648357152938843, "loss_intended_contact": 0.09012985229492188, "loss": 0.2738487124443054, "lr_head": 5.697744089262491e-05}
+{"step": 500, "split": "val", "elapsed_s": 245.081, "loss_diffusion": 0.23479434698820115, "loss_intended_contact": 0.19254622459411622, "loss": 0.25404897034168245}
+{"step": 600, "split": "train", "elapsed_s": 288.305, "loss_diffusion": 0.16832536458969116, "loss_intended_contact": 0.15859085321426392, "loss": 0.18418444693088531, "lr_head": 3.999442590818804e-05}
+{"step": 700, "split": "train", "elapsed_s": 334.923, "loss_diffusion": 0.20757250487804413, "loss_intended_contact": 0.24218082427978516, "loss": 0.23179058730602264, "lr_head": 2.4166836167217283e-05}
+{"step": 800, "split": "train", "elapsed_s": 380.299, "loss_diffusion": 0.1587345004081726, "loss_intended_contact": 0.018874406814575195, "loss": 0.16062194108963013, "lr_head": 1.1322412543163135e-05}
+{"step": 900, "split": "train", "elapsed_s": 426.323, "loss_diffusion": 0.2553887367248535, "loss_intended_contact": 0.03265976905822754, "loss": 0.25865471363067627, "lr_head": 2.9444053879618625e-06}
+{"step": 1000, "split": "train", "elapsed_s": 474.804, "loss_diffusion": 0.11766477674245834, "loss_intended_contact": 0.021793127059936523, "loss": 0.11984408646821976, "lr_head": 2.915168599515461e-10}
+{"step": 1000, "split": "val", "elapsed_s": 481.145, "loss_diffusion": 0.2561624348163605, "loss_intended_contact": 0.1902421832084656, "loss": 0.27518665343523024}

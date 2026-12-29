@@ -1,0 +1,49 @@
+{
+  "suite": "libero_10",
+  "checkpoint": "/workspace/uploaded_ckpts/vtwm_policy_weights.pt",
+  "policy_mode": "vtwm_frozen",
+  "use_rollout_filter": false,
+  "zero_tactile_at_inference": false,
+  "num_rollouts_per_task": 3,
+  "tasks": {
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+      "task_idx": 5,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+      "task_idx": 6,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": {
+      "task_idx": 7,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": {
+      "task_idx": 8,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": {
+      "task_idx": 9,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    }
+  },
+  "errors": {},
+  "overall_success_rate_pct": 0.0,
+  "total_success": 0,
+  "total_episodes": 15
+}

@@ -1,0 +1,50 @@
+{
+  "suite": "libero_10",
+  "checkpoint": "/workspace/uploaded_ckpts/vtwm_policy_weights.pt",
+  "policy_mode": "vtwm_frozen",
+  "use_rollout_filter": true,
+  "zero_tactile_at_inference": false,
+  "num_rollouts_per_task": 3,
+  "tasks": {
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": {
+      "task_idx": 0,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": {
+      "task_idx": 1,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": {
+      "task_idx": 2,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.0
+    },
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": {
+      "task_idx": 3,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.036
+    },
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": {
+      "task_idx": 4,
+      "success_count": 0,
+      "num_rollouts": 3,
+      "success_rate_pct": 0.0,
+      "avg_rejected_per_query": 0.036
+    }
+  },
+  "errors": {},
+  "overall_success_rate_pct": 0.0,
+  "total_success": 0,
+  "total_episodes": 15,
+  "mean_query_latency_ms": 90.08
+}

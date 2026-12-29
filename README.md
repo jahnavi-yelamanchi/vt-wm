@@ -9,10 +9,10 @@ Official public code release for the NYU Tandon School of Engineering Master's T
 
 [![Project Page](https://img.shields.io/badge/Project_Page-vt--wm-209cee.svg)](https://jahnavi-yelamanchi.github.io/vt-wm/)
 [![CI](https://github.com/jahnavi-yelamanchi/vt-wm/actions/workflows/ci.yml/badge.svg)](https://github.com/jahnavi-yelamanchi/vt-wm/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/jahnavi-yelamanchi/vt-wm)](https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/github/v/release/jahnavi-yelamanchi/vt-wm)](https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.2.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[Project Page](https://jahnavi-yelamanchi.github.io/vt-wm/)** · **[LIBERO-T Dataset (Google Drive)](https://drive.google.com/drive/folders/1PrTdQ-bgsQWBrkCvfhu4hYsqQBPgNyUR)** · **[Pretrained Checkpoints](https://drive.google.com/drive/folders/13AgCd-7rV_BC9P6uAWzn1u6-974lZLZY)** · **[Release v0.1.0](https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.1.0)**
+**[Project Page](https://jahnavi-yelamanchi.github.io/vt-wm/)** · **[LIBERO-T Full Corpus (40 tasks, 20.3 GB)](https://drive.google.com/drive/folders/1BGoGWsuWfg6PyXM7O4swT0MJhdYh3bCl)** · **[Pretrained Checkpoints](https://drive.google.com/drive/folders/13AgCd-7rV_BC9P6uAWzn1u6-974lZLZY)** · **[Release v0.2.0](https://github.com/jahnavi-yelamanchi/vt-wm/releases/tag/v0.2.0)**
 
 ---
 
@@ -196,7 +196,21 @@ Generated and verified on a single **NVIDIA RTX 4090 (24.6 GB VRAM, `bf16`)**:
 | Avg. candidates rejected by K=8 rollout filter | `0.292 / 8` |
 | Inference latency (no filter / with K=8 filter) | `15.31 ms` / `18.75 ms` (`+3.44 ms`) |
 
-> **Closed-loop note**: Initial closed-loop evaluation ran on 5/10 `libero_10` tasks (3 rollouts/task, `0/15` success before hitting a transient `robosuite` Panda mesh path error on `STUDY_SCENE1`) *prior* to fixing the unclipped DDIM `x0_pred` explosion (`MSE 4064.74 → 1.2303` after `.clamp(-3.0, 3.0)` in `src/vtwm/models/diffusion_policy.py`).
+> **Closed-loop Phase B head-to-head (`libero_spatial` Task 0, DDIM `x0_pred ∈ [-3, 3]`, 18 train demos, 1,000 steps)**:
+>
+> | Policy | Trainable | Rollouts | Success |
+> |---|---:|---:|---:|
+> | **VT-WM (full, frozen `libero_10` trunk)** | 5.24M | 20 (2 seeds) | **25.0% (5/20)** |
+> | VT-WM (zero tactile at inference) | 5.24M | 10 | 10.0% (1/10) |
+> | VT-WM (full) + K=8 min-energy filter | 5.24M | 10 | 0.0% (0/10) |
+> | Vision-Only BC (unfrozen ImageNet ResNet-18) | 29.5M | 20 (2 seeds) | 70.0% (14/20) |
+>
+> All 4 **LIBERO-T** suites (40 tasks / 800 trajectories, **20.3 GB**) are hosted on the public Google Drive folder:
+> [`libero_10` (7.9 GB)](https://drive.google.com/drive/folders/1PrTdQ-bgsQWBrkCvfhu4hYsqQBPgNyUR) ·
+> [`libero_spatial` (3.9 GB)](https://drive.google.com/drive/folders/1xaHBcanjq1ULHwf1W04NvQGN9YwsglIj) ·
+> [`libero_object` (4.8 GB)](https://drive.google.com/drive/folders/1Ee2-fAxnAtC-EtomneNX77zWB4LgDPV6) ·
+> [`libero_goal` (3.7 GB)](https://drive.google.com/drive/folders/1_oK6FHPLphxzSGbwGwXuxEwibM-Nxogj) ·
+> [`checkpoints_phase_b`](https://drive.google.com/drive/folders/1g1CUw9ZfEPM3LSGuIWFNCGIPWVFSD-fA)
 
 ### Artifact Manifest (`SHA256SUMS.txt`)
 

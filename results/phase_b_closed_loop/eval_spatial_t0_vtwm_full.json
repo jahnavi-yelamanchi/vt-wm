@@ -1,0 +1,21 @@
+{
+  "suite": "libero_spatial",
+  "checkpoint": "/workspace/phase_b_outputs/spatial_t0_vtwm/policy_final.pt",
+  "policy_mode": "vtwm_frozen",
+  "use_rollout_filter": false,
+  "zero_tactile_at_inference": false,
+  "num_rollouts_per_task": 10,
+  "tasks": {
+    "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate": {
+      "task_idx": 0,
+      "success_count": 3,
+      "num_rollouts": 10,
+      "success_rate_pct": 30.0,
+      "avg_rejected_per_query": 0.0
+    }
+  },
+  "errors": {},
+  "overall_success_rate_pct": 30.0,
+  "total_success": 3,
+  "total_episodes": 10
+}
